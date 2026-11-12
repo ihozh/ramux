@@ -1,6 +1,6 @@
-# Ramnux · Social Shields
+# Ramux · Social Shields
 
-Ramnux is a small Linux computer with a graphical desktop that runs in the browser, for students who are learning
+Ramux is a small Linux computer with a graphical desktop that runs in the browser, for students who are learning
 Linux. A static page: an x86 PC is emulated with [v86](https://github.com/copy/v86) (WebAssembly) and boots
 [Tiny Core Linux](http://www.tinycorelinux.net) from a CD image. Nothing is sent to a server, and a student cannot
 break anything: Restart gives a clean machine.
