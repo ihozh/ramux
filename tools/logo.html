@@ -1,0 +1,17 @@
+<!doctype html>
+<!-- The Ramux mark shown in the middle of the Linux desktop. tools/build.sh does not render it; to change it,
+     open this page in a browser, screenshot the 440 x 150 box at 1x, and save it as overlay/opt/ramux/logo.png.
+     The background must stay the same gray as the desktop color in overlay/etc/skel/.setbackground. -->
+<meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=IBM+Plex+Sans:wght@600&display=swap">
+<style>
+  html, body { margin: 0; background: #eeeeee; }
+  #logo { width: 440px; height: 150px; display: flex; align-items: center; justify-content: center; gap: 18px; background: #eeeeee; }
+  #logo img { width: 104px; height: 104px; }
+  .name { font: 800 76px/1 "Bricolage Grotesque", "Arial Black", sans-serif; letter-spacing: -0.02em; color: #006456; }
+  .by { margin-top: 8px; font: 600 12px/1 "IBM Plex Sans", Arial, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #585858; }
+</style>
+<div id="logo">
+  <img src="https://icons.socialshields.org/api/icons/server-rack.svg?style=stroke&weight=1.4&color=%23006456&accent=%23ffba00&bg=%23eeeeee&theme=light&size=208" alt="">
+  <div><div class="name">Ramux</div><div class="by">Social Shields</div></div>
+</div>

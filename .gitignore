@@ -24,3 +24,6 @@ npm-debug.log*
 .env.*
 *.log
 *.tmp
+
+# Build cache (the stock Tiny Core CD, downloaded by tools/build.sh)
+.cache/

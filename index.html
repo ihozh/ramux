@@ -32,7 +32,7 @@
   .screen:focus { outline: none; }
   .screen > div:first-child { white-space: pre; font: 14px/14px ui-monospace, Menlo, Consolas, monospace; color: #c8c8c8; }
   .screen > canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; object-fit: contain; }
-  .hint { position: absolute; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); max-width: calc(100% - 32px); box-sizing: border-box; padding: 8px 14px; border-radius: 999px;
+  .hint { position: absolute; left: 50%; top: 14px; margin: 0; transform: translateX(-50%); max-width: calc(100% - 32px); box-sizing: border-box; padding: 8px 14px; border-radius: 999px;
     background: var(--ss-card); color: var(--ss-ink); font-size: 14px; font-weight: 600; text-align: center; box-shadow: var(--ss-shadow); pointer-events: none; }
   .hint[hidden] { display: none; }
   .progress { position: absolute; left: 0; right: 0; top: 0; height: 3px; z-index: 1; }
@@ -75,7 +75,7 @@
   const $ = id => document.getElementById(id);
   const statusEl = $("status"), progressEl = $("progress"), restartBtn = $("restart");
   const screen = $("screen"), hint = $("hint"), fullBtn = $("full");
-  let emulator = null, ready = false, run = 0;
+  let emulator = null, ready = false;
 
   function setStatus(state, text) { statusEl.dataset.state = state; statusEl.textContent = text; }
 
@@ -101,14 +101,6 @@
     hint.hidden = !!document.pointerLockElement;
   }
 
-  // The CD starts with a boot menu that waits a minute; press Enter for the student.
-  function skipBootMenu() {
-    const mine = ++run;
-    emulator.wait_until_vga_screen_contains("Boot TinyCore", { timeout_msec: 60000 }).then(found => {
-      if (found && mine === run && !ready) emulator.keyboard_send_text("\n");
-    }).catch(() => {});
-  }
-
   function boot() {
     setStatus("loading", "Downloading");
     progressEl.hidden = false;
@@ -118,7 +110,12 @@
       vga_memory_size: 8 * 1024 * 1024,
       bios: { url: "vendor/seabios.bin" },
       vga_bios: { url: "vendor/vgabios.bin" },
-      cdrom: { url: "vendor/tinycore.iso" },
+      // Tiny Core Linux, booted straight from its kernel (no boot menu). The initrd is the stock system plus the
+      // Ramux overlay; the CD holds the desktop extensions, which "cde" loads. See tools/build.sh.
+      bzimage: { url: "vendor/vmlinuz" },
+      initrd: { url: "vendor/initrd.gz" },
+      cmdline: "loglevel=3 cde host=ramux user=ram",
+      cdrom: { url: "vendor/cde.iso" },
       screen: { container: screen },
       autostart: true,
       disable_speaker: true,
@@ -137,7 +134,6 @@
     emulator.add_listener("emulator-started", () => {
       progressEl.hidden = true;
       if (!ready) setStatus("loading", "Starting Linux");
-      skipBootMenu();
     });
     // The desktop is up when the machine leaves text mode for a graphics mode.
     emulator.add_listener("screen-set-size", size => { if (!ready && size[2] > 0 && size[0] >= 640) onReady(); });
@@ -151,7 +147,6 @@
     if (document.pointerLockElement) document.exitPointerLock();
     setStatus("loading", "Starting Linux");
     emulator.restart();
-    skipBootMenu();
   });
 
   if (!screen.requestFullscreen) fullBtn.hidden = true;
