@@ -2,7 +2,7 @@
 
 Ramux is a small Linux computer with a graphical desktop that runs in the browser, for students who are learning
 Linux. A static page: an x86 PC is emulated with [v86](https://github.com/copy/v86) (WebAssembly) and boots
-[Tiny Core Linux](http://www.tinycorelinux.net), rebranded as Ramux. Nothing is sent to a server, and a student cannot
+[Tiny Core Linux](http://www.tinycorelinux.net), rebranded as Ramux. The page has no server of its own, and a student cannot
 break anything: Restart gives a clean machine.
 
 ## What it does
@@ -15,8 +15,28 @@ screen in everything below it. There is no other text on the page.
   machine and sends it the keyboard; Esc releases both.
 - **Restart**: reboots the machine. Files live in memory, so a restart or a reload wipes them.
 
-The student is the user `ram` on the host `ramux`; `sudo` needs no password. There is no network inside the machine
-and no bash; the shell is BusyBox `sh`.
+- **Network**: HTTP only, see below.
+
+The student is the user `ram` on the host `ramux`; `sudo` needs no password. There is no bash; the shell is
+BusyBox `sh`.
+
+## Network
+
+The machine has a network card (`eth0`, an NE2000) and gets `192.168.86.100` by DHCP at boot. There is no relay
+server behind it: v86's `fetch` backend (`net_device` in `index.html`) plays the router inside the page. It answers
+DHCP, DNS and ping itself, and turns each HTTP request the machine makes on port 80 into a `fetch()` call of the
+browser. What follows from that:
+
+- `wget http://...` works for sites that let other origins read them (CORS), such as `api.github.com`,
+  `raw.githubusercontent.com` and `icanhazip.com`. Other sites answer `502 Fetch Error`.
+- When the page is served over HTTPS, the browser request is made over HTTPS, though the student types `http://`.
+- Nothing else works: no `https://` from inside the machine (BusyBox `wget` has no TLS), no SSH, no `tce-load`
+  (the Tiny Core repository sends no CORS header). Every name resolves to `192.168.87.1` and every ping is
+  answered, by the page, so neither says anything about the real host.
+- Requests go out from the student's browser, with the student's address. The site relays nothing.
+
+For real TCP, set `relay_url` to a `wisp://`/`wisps://` server or a WebSocket Ethernet relay. That needs a server
+to run and to keep from being abused, which is why it is not the default.
 
 ## Files
 

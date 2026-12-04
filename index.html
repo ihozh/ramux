@@ -116,6 +116,10 @@
       initrd: { url: "vendor/initrd.gz" },
       cmdline: "loglevel=3 cde host=ramux user=ram",
       cdrom: { url: "vendor/cde.iso" },
+      // Network without a server: v86 answers DHCP, DNS and ping itself and turns the machine's HTTP requests
+      // (port 80) into fetch() calls of this page. So only HTTP works, and only to sites that allow other
+      // origins to read them (CORS). For full TCP, relay_url takes a wisp:// or WebSocket relay instead.
+      net_device: { type: "ne2k", relay_url: "fetch" },
       screen: { container: screen },
       autostart: true,
       disable_speaker: true,
