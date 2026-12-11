@@ -21,8 +21,8 @@
   .status::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--ss-gold); }
   .status[data-state="ready"]::before { background: var(--ss-green-dark); }
   .status[data-state="error"]::before { background: var(--ss-ink); }
-  .btn { flex: none; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--ss-line); background: var(--ss-card); color: var(--ss-ink);
-    font: 600 14px var(--ss-body); cursor: pointer; transition: background .2s var(--ss-ease); }
+  .btn { flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--ss-line); background: var(--ss-card); color: var(--ss-ink);
+    font: 600 14px var(--ss-body); cursor: pointer; transition: background .2s var(--ss-ease); text-decoration: none; }
   .btn:hover { background: var(--ss-bg-soft); }
   .btn:disabled { color: var(--ss-muted); cursor: default; background: var(--ss-card); }
 
