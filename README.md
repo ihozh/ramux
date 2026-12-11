@@ -1,6 +1,6 @@
 # Ramux · Social Shields
 
-**https://github.com/ihozh/26_webLinux**
+**https://github.com/ihozh/ramux**
 
 
 Ramux is a small Linux computer with a graphical desktop that runs in the browser, for students who are learning
