@@ -69,7 +69,7 @@
   <p class="hint" id="hint" hidden>Click the screen to use the mouse and keyboard. Esc gives them back.</p>
 </main>
 
-<script src="https://raw.githubusercontent.com/ihozh/ramux/v1.0.0/vendor/libv86.js"></script>
+<script src="vendor/libv86.js"></script>
 <script>
 (function () {
   "use strict";
@@ -106,17 +106,17 @@
     setStatus("loading", "Downloading");
     progressEl.hidden = false;
     emulator = new V86({
-      wasm_path: "https://raw.githubusercontent.com/ihozh/ramux/v1.0.0/vendor/v86.wasm",
+      wasm_path: "vendor/v86.wasm",
       memory_size: 256 * 1024 * 1024,
       vga_memory_size: 8 * 1024 * 1024,
-      bios: { url: "https://raw.githubusercontent.com/ihozh/ramux/v1.0.0/vendor/seabios.bin" },
-      vga_bios: { url: "https://raw.githubusercontent.com/ihozh/ramux/v1.0.0/vendor/vgabios.bin" },
+      bios: { url: "vendor/seabios.bin" },
+      vga_bios: { url: "vendor/vgabios.bin" },
       // Tiny Core Linux, booted straight from its kernel (no boot menu). The initrd is the stock system plus the
       // Ramux overlay; the CD holds the desktop extensions, which "cde" loads. See tools/build.sh.
-      bzimage: { url: "https://raw.githubusercontent.com/ihozh/ramux/v1.0.0/vendor/vmlinuz" },
-      initrd: { url: "https://raw.githubusercontent.com/ihozh/ramux/v1.0.0/vendor/initrd.gz" },
+      bzimage: { url: "vendor/vmlinuz" },
+      initrd: { url: "vendor/initrd.gz" },
       cmdline: "loglevel=3 cde host=ramux user=ram",
-      cdrom: { url: "https://raw.githubusercontent.com/ihozh/ramux/v1.0.0/vendor/cde.iso" },
+      cdrom: { url: "vendor/cde.iso" },
       // Network without a server: v86 answers DHCP, DNS and ping itself and turns the machine's HTTP requests
       // (port 80) into fetch() calls of this page. So only HTTP works, and only to sites that allow other
       // origins to read them (CORS). For full TCP, relay_url takes a wisp:// or WebSocket relay instead.

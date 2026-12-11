@@ -1,0 +1,4 @@
+#!/bin/sh
+# Ramux desktop: the neutral gray of socialshields.org with the Ramux mark in the middle.
+# The gray must match the background of /opt/ramux/logo.png.
+hsetroot -solid "#eeeeee" -center /opt/ramux/logo.png
